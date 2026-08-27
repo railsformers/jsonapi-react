@@ -33,5 +33,5 @@ export function ApiProvider({ children, ...config }) {
     config.client.isMounted = true
   })
 
-  return <ApiContext.Provider value={config} children={children} />
+  return <ApiContext.Provider value={config}>{children}</ApiContext.Provider>
 }
