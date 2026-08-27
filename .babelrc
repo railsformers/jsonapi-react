@@ -1,39 +1,33 @@
 {
-"presets": [
-  [
-    "@babel/env",
-    {
-      "modules": false,
-      "exclude": [
-        "@babel/plugin-transform-regenerator"
-      ]
-    }
-  ],
-  "@babel/react"
-],
-"plugins": [
-  [
-    "module:fast-async",
-    {
-      "compiler": {
-        "noRuntime": true
-      }
-    }
-  ]
-],
-"env": {
-  "test": {
-    "presets": [
-      [
-        "@babel/env",
-        {
-          "modules": "commonjs",
-          "exclude": [
-            "@babel/plugin-transform-regenerator"
-          ]
+  "presets": [
+    [
+      "@babel/env",
+      {
+        "modules": false,
+        "bugfixes": true,
+        "targets": {
+          "chrome": "80",
+          "firefox": "78",
+          "safari": "14",
+          "edge": "80"
         }
+      }
+    ],
+    "@babel/react"
+  ],
+  "env": {
+    "test": {
+      "presets": [
+        [
+          "@babel/env",
+          {
+            "modules": "commonjs",
+            "targets": {
+              "node": "current"
+            }
+          }
+        ]
       ]
-    ]
+    }
   }
-}
 }
