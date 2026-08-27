@@ -105,6 +105,7 @@ export class Serializer {
 
   parseRelationship(type, attrs) {
     const res = this.parseResource(type, attrs)
+    if (!res) return null
     return { type: res.type, id: res.id || null }
   }
 

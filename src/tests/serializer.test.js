@@ -55,6 +55,40 @@ describe('serialize', () => {
     })
   })
 
+  test('it serializes a null to-one relationship as { data: null }', () => {
+    const serializer = new Serializer({ schema })
+    const result = serializer.serialize('todos', {
+      id: 1,
+      title: 'Clean the kitchen',
+      user: null,
+    })
+
+    expect(result.data.relationships.user).toEqual({ data: null })
+  })
+
+  test('it serializes a to-one relationship with an id normally', () => {
+    const serializer = new Serializer({ schema })
+    const result = serializer.serialize('todos', {
+      id: 1,
+      title: 'Clean the kitchen',
+      user: { id: 2 },
+    })
+
+    expect(result.data.relationships.user).toEqual({
+      data: { type: 'users', id: '2' },
+    })
+  })
+
+  test('it omits an undefined to-one relationship', () => {
+    const serializer = new Serializer({ schema })
+    const result = serializer.serialize('todos', {
+      id: 1,
+      title: 'Clean the kitchen',
+    })
+
+    expect(result.data.relationships).toBeUndefined()
+  })
+
   test('it serializes polymorphic resources', () => {
     const serializer = new Serializer({ schema })
 
