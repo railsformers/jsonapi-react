@@ -2,6 +2,9 @@ import { isObject, coerceValue } from './functions'
 
 const createResourceKey = (type, id) => `${type}:${id}`
 
+const isInputError = (error) =>
+  error.status === '422' || (error.status === '400' && !!(error.source?.pointer || error.source?.parameter))
+
 const createFieldsCache = (schema) => {
   const cache = new Map()
   for (const [type, { fields, type: schemaType }] of Object.entries(schema)) {
@@ -122,7 +125,7 @@ export class Serializer {
           },
         }
       }
-      const error = res.errors.find(e => e.status !== '422')
+      const error = res.errors.find(e => !isInputError(e))
       return error ? { error } : { errors: res.errors }
     }
 

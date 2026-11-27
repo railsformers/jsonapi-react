@@ -331,6 +331,51 @@ describe('deserialize', () => {
     })
   })
 
+  test('it returns validation errors as errors', () => {
+    const serializer = new Serializer()
+    const errors = [{ status: '422', title: 'Validation Error', source: { pointer: '/data/attributes/name' } }]
+    const result = serializer.deserialize({ errors })
+
+    expect(result).toEqual({ errors })
+  })
+
+  test('it returns bad params errors with source as errors', () => {
+    const serializer = new Serializer()
+    const errors = [
+      { status: '400', title: 'Bad Params Error', source: { pointer: '/data/attributes/role' } },
+      { status: '400', title: 'Bad Params Error', source: { parameter: 'page[size]' } },
+      { status: '422', title: 'Validation Error', source: { pointer: '/data/attributes/name' } },
+    ]
+    const result = serializer.deserialize({ errors })
+
+    expect(result).toEqual({ errors })
+  })
+
+  test('it returns bad request errors without source as error', () => {
+    const serializer = new Serializer()
+    const result = serializer.deserialize({
+      errors: [{ status: '400', title: 'Invalid Message Body' }],
+    })
+
+    expect(result).toEqual({
+      error: { status: '400', title: 'Invalid Message Body' },
+    })
+  })
+
+  test('it returns the request error when mixed with validation errors', () => {
+    const serializer = new Serializer()
+    const result = serializer.deserialize({
+      errors: [
+        { status: '422', title: 'Validation Error', source: { pointer: '/data/attributes/name' } },
+        { status: '404', title: 'Not found' },
+      ],
+    })
+
+    expect(result).toEqual({
+      error: { status: '404', title: 'Not found' },
+    })
+  })
+
   test('it handles general meta data', () => {
     const serializer = new Serializer()
     const result = serializer.deserialize({

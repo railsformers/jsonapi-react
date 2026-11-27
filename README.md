@@ -577,7 +577,8 @@ const result = useQuery('todos', { ssr: false })
 - `error: Object | undefined`
   - A request error, if thrown or returned from the server.
 - `errors: Array | undefined`
-  - Validation errors returned from the server.
+  - Validation errors returned from the server: `422` errors and `400` errors pointing at the request
+    (`source.pointer` or `source.parameter`). Any other error in the response is returned as `error` instead.
 - `isLoading: Boolean`
   - Indicates whether the mutation is currently being submitted.
 - `client: ApiClient`
